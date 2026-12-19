@@ -4,6 +4,8 @@ Kubernetes Cluster Monitoring with Prometheus & Grafana
 1. High-Level Architecture
 
 This project implements end-to-end observability for a Kubernetes cluster running on Minikube (hosted on an AWS EC2 Ubuntu instance) using Prometheus for metric collection/storage and Grafana for real-time visualization.
+
+```
 +-----------------------------------------------------------------------------------+
 |                        AWS EC2 Instance (Ubuntu 24.04)                            |
 |                                                                                   |
