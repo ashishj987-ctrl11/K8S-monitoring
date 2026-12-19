@@ -35,8 +35,7 @@ This project implements end-to-end observability for a Kubernetes cluster runnin
 |  +-----------------------------------|-----------------------------------------+  |
 |                                      | kubectl port-forward (0.0.0.0:3000)        |
 +--------------------------------------|--------------------------------------------+
-v
-Browser Access (http://:3000)
+
 
 ### How Data Flows Through the Stack
 1. **Exporters (`kube-state-metrics` & `node-exporter`)** collect raw cluster object states and host OS hardware utilization, exposing them as plain-text metrics on `/metrics` endpoints.
