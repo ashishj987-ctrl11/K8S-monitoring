@@ -138,9 +138,3 @@ Q6. Why do we use Helm to install Prometheus and Grafana instead of plain YAML m
 • Answer: A full monitoring stack requires dozens of tightly coupled resources (Deployments, DaemonSets, StatefulSets, ConfigMaps, Secrets, RBAC Roles, ClusterRoleBindings, and Services). Helm packages these into versioned, parameterized charts that can be installed, upgraded, and rolled back with a single command.
 
 ---
-
-### Final Reminder: Shut Down Your AWS EC2 Instance
-Once you paste this into `README.md` on GitHub and click **Commit changes**:
-1. Go to your **AWS EC2 Console -> Instances**.
-2. Select your `t3.medium` instance (`54.164.91.39`).
-3. Click **Instance state -> Terminate instance** and confirm so you stop incurring any AWS charges.
