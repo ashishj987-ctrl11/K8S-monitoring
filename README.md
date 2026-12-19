@@ -4,8 +4,40 @@ Kubernetes Cluster Monitoring with Prometheus & Grafana
 1. High-Level Architecture
 
 This project implements end-to-end observability for a Kubernetes cluster running on Minikube (hosted on an AWS EC2 Ubuntu instance) using Prometheus for metric collection/storage and Grafana for real-time visualization.
-Show Code
-Download diagram SVG
++-----------------------------------------------------------------------------------+
+|                        AWS EC2 Instance (Ubuntu 24.04)                            |
+|                                                                                   |
+|  +-----------------------------------------------------------------------------+  |
+|  |                     Minikube Kubernetes Cluster (Docker Driver)             |  |
+|  |                                                                             |  |
+|  |  +--------------------------+      +-------------------------------------+  |  |
+|  |  |   kube-state-metrics     |      |        Prometheus Node Exporter     |  |  |
+|  |  |  (Pod, Node, Deployment  |      |   (CPU, Memory, Disk, Network OS    |  |  |
+|  |  |    state via K8s API)    |      |         hardware metrics)           |  |  |
+|  |  +------------+-------------+      +------------------+------------------+  |  |
+|  |               |                                       |                     |  |
+|  |               +-------------------+-------------------+                     |  |
+|  |                                   | HTTP Pull (/metrics)                    |  |
+|  |                                   v                                         |  |
+|  |                    +--------------+--------------+                          |  |
+|  |                    |      Prometheus Server      |                          |  |
+|  |                    |  - Scrapes targets          |                          |  |
+|  |                    |  - Time-Series DB (TSDB)    |                          |  |
+|  |                    |  - Alertmanager             |                          |  |
+|  |                    +--------------+--------------+                          |  |
+|  |                                   | PromQL Queries                          |  |
+|  |                                   v                                         |  |
+|  |                    +--------------+--------------+                          |  |
+|  |                    |       Grafana Server        |                          |  |
+|  |                    |  - Data Source: Prometheus  |                          |  |
+|  |                    |  - Dashboards (ID: 315)     |                          |  |
+|  |                    +--------------+--------------+                          |  |
+|  +-----------------------------------|-----------------------------------------+  |
+|                                      | kubectl port-forward (0.0.0.0:3000)        |
++--------------------------------------|--------------------------------------------+
+                                       v
+                        Browser Access (http://<EC2-IP>:3000)
+
 
 How Data Flows Through the Stack
 
